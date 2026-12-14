@@ -10,6 +10,109 @@ const pack = (id, name, emoji, color, description, words) => ({
 
 export const PACKS = [
 
+  // ───────────────────────────────────────────────────────────────────
+  //  Paquets « mariage » — pour des invités non vietnamophones.
+  //  Objectif : entendre puis répéter. Phrases courtes, usage immédiat.
+  //  IDs 2001+ (les paquets historiques occupent 1001–1242).
+  //  Règle : une seule forme vietnamienne par carte, jamais « anh/chị »,
+  //  sinon la synthèse vocale lit la barre oblique.
+  // ───────────────────────────────────────────────────────────────────
+
+  pack('salutations', 'Bonjour & au revoir', '👋',
+    'bg-sky-100 text-sky-700 border-sky-200',
+    'Saluer et prendre congé',
+    [
+      [2001, 'xin chào',           'bonjour (passe-partout, toujours correct)'],
+      [2002, 'chào anh',           'bonjour — à un homme de votre âge ou un peu plus âgé'],
+      [2003, 'chào chị',           'bonjour — à une femme de votre âge ou un peu plus âgée'],
+      [2004, 'chào em',            'bonjour — à une personne nettement plus jeune'],
+      [2005, 'chào bác',           'bonjour — à une personne âgée (très respectueux)'],
+      [2006, 'tạm biệt',           'au revoir'],
+      [2007, 'hẹn gặp lại',        'à bientôt'],
+      [2008, 'chúc ngủ ngon',      'bonne nuit'],
+      [2009, 'Anh khỏe không?',    'Comment allez-vous ? — à un homme'],
+      [2010, 'Chị khỏe không?',    'Comment allez-vous ? — à une femme'],
+      [2011, 'Tôi khỏe, cảm ơn',   'Je vais bien, merci'],
+      [2012, 'Còn anh thì sao?',   'Et vous ? — à un homme'],
+    ]
+  ),
+
+  pack('politesse', 'Merci & politesse', '🙏',
+    'bg-emerald-100 text-emerald-700 border-emerald-200',
+    'Remercier, s\u2019excuser, répondre',
+    [
+      [2013, 'cảm ơn',        'merci'],
+      [2014, 'cảm ơn nhiều',  'merci beaucoup'],
+      [2015, 'cảm ơn anh',    'merci — à un homme'],
+      [2016, 'cảm ơn chị',    'merci — à une femme'],
+      [2017, 'không có gì',   'de rien'],
+      [2018, 'xin lỗi',       'pardon / excusez-moi'],
+      [2019, 'làm ơn',        's\u2019il vous plaît'],
+      [2020, 'vâng',          'oui (poli — usage du Nord)'],
+      [2021, 'dạ',            'oui (très respectueux, marque de déférence)'],
+      [2022, 'không',         'non'],
+      [2023, 'được',          'd\u2019accord / ça va'],
+      [2024, 'xin phép',      'avec votre permission (pour passer ou prendre congé)'],
+    ]
+  ),
+
+  pack('felicitations', 'Félicitations aux mariés', '💍',
+    'bg-rose-100 text-rose-700 border-rose-200',
+    'Les formules du jour du mariage',
+    [
+      [2025, 'chúc mừng',                 'félicitations'],
+      [2026, 'chúc mừng hạnh phúc',       'tous mes vœux de bonheur — la formule du mariage'],
+      [2027, 'chúc mừng đám cưới',        'félicitations pour votre mariage'],
+      [2028, 'trăm năm hạnh phúc',        'cent ans de bonheur — vœu traditionnel'],
+      [2029, 'cô dâu',                    'la mariée'],
+      [2030, 'chú rể',                    'le marié'],
+      [2031, 'đám cưới',                  'le mariage, la noce'],
+      [2032, 'thật đẹp đôi',              'quel beau couple'],
+      [2033, 'hạnh phúc',                 'le bonheur / heureux'],
+      [2034, 'Cô dâu rất đẹp',            'La mariée est très belle'],
+      [2035, 'Chúc hai bạn hạnh phúc',    'Soyez heureux tous les deux'],
+      [2036, 'Chúc mừng gia đình',        'Félicitations à la famille'],
+    ]
+  ),
+
+  pack('se-presenter', 'Se présenter', '🤝',
+    'bg-violet-100 text-violet-700 border-violet-200',
+    'Dire qui vous êtes, demander de l\u2019aide',
+    [
+      [2037, 'Tôi tên là',                    'Je m\u2019appelle… (ajoutez votre prénom)'],
+      [2038, 'Rất vui được gặp anh',          'Enchanté — à un homme'],
+      [2039, 'Rất vui được gặp chị',          'Enchanté — à une femme'],
+      [2040, 'Tôi là người Pháp',             'Je suis français'],
+      [2041, 'Tôi là người Li-băng',          'Je suis libanais'],
+      [2042, 'Tôi là bạn của cô dâu',         'Je suis un ami de la mariée'],
+      [2043, 'Tôi là bạn của chú rể',         'Je suis un ami du marié'],
+      [2044, 'Tôi không nói được tiếng Việt', 'Je ne parle pas vietnamien'],
+      [2045, 'Tôi không hiểu',                'Je ne comprends pas'],
+      [2046, 'Anh có nói tiếng Anh không?',   'Parlez-vous anglais ? — à un homme'],
+      [2047, 'Xin nói chậm hơn',              'Parlez plus lentement, s\u2019il vous plaît'],
+      [2048, 'Tôi đến từ Pháp',               'Je viens de France'],
+    ]
+  ),
+
+  pack('a-table', 'À table & toasts', '🥂',
+    'bg-amber-100 text-amber-700 border-amber-200',
+    'Le banquet, trinquer, demander',
+    [
+      [2049, 'Ngon quá!',             'C\u2019est délicieux !'],
+      [2050, 'Mời anh',               'Je vous en prie — pour inviter à manger ou à boire'],
+      [2051, 'Chúc sức khỏe',         'À votre santé'],
+      [2052, 'Một hai ba, dô!',       'Un, deux, trois, santé ! — le toast vietnamien'],
+      [2053, 'Tôi no rồi',            'Je n\u2019ai plus faim, merci'],
+      [2054, 'nước',                  'eau'],
+      [2055, 'bia',                   'bière'],
+      [2056, 'Cho tôi xin nước',      'De l\u2019eau, s\u2019il vous plaît'],
+      [2057, 'Đủ rồi, cảm ơn',        'Ça suffit, merci'],
+      [2058, 'Nhà vệ sinh ở đâu?',    'Où sont les toilettes ?'],
+      [2059, 'Món này tên là gì?',    'Comment s\u2019appelle ce plat ?'],
+      [2060, 'Tôi ăn chay',           'Je suis végétarien'],
+    ]
+  ),
+
   pack('corps-humain', 'Le corps humain', '🫀',
     'bg-purple-100 text-purple-700 border-purple-200',
     'Parties du corps détaillées',
