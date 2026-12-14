@@ -273,7 +273,10 @@ function AccountRow({ account, onRefresh, selfId }) {
   const [busy, setBusy]       = useState(false)
   const [confirm, setConfirm] = useState(false)
   const expired = isExpired(account)
-  const isSelf  = account.id === selfId
+  // Un administrateur qui se desactiverait lui-meme perdrait l'acces a cet
+  // ecran, et donc tout moyen de se rallumer. Les comptes administrateurs
+  // n'ont donc aucun bouton ici : ils se gerent depuis Supabase.
+  const locked = account.id === selfId || account.role === 'admin'
 
   const act = async (fn) => {
     setBusy(true)
@@ -303,7 +306,7 @@ function AccountRow({ account, onRefresh, selfId }) {
         {account.last_seen_at && ` · vu le ${fmtDate(account.last_seen_at)}`}
       </p>
 
-      {!isSelf && (
+      {!locked && (
         <div className="flex gap-2 mt-3">
           <button
             onClick={() => act(() => setAccountActive(account.id, !account.active))}
