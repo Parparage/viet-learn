@@ -29,7 +29,7 @@ function ProgressBar({ known, total }) {
   )
 }
 
-export default function HomeScreen({ vocabulary, progress, packsProgress, streak, silent, online, missingAudio, onToggleSilent, onStartSession, onVocabUpdate, onOpenAssimil, onOpenExpression, onOpenManage }) {
+export default function HomeScreen({ vocabulary, progress, packsProgress, streak, silent, online, missingAudio, onToggleSilent, onStartSession, onVocabUpdate, onOpenAssimil, onOpenExpression, onOpenManage, onSecretTap }) {
   const fileRef = useRef(null)
   const [picker, setPicker] = useState(null) // { words, name, packId } | null
 
@@ -65,7 +65,12 @@ export default function HomeScreen({ vocabulary, progress, packsProgress, streak
       <header className="bg-red-600 text-white px-4 py-4 shadow-md">
         <div className="flex items-start justify-between">
           <div>
-            <h1 className="text-xl font-bold tracking-wide">VietLearn</h1>
+            <h1
+              className="text-xl font-bold tracking-wide select-none"
+              onClick={onSecretTap}
+            >
+              VietLearn
+            </h1>
             <p className="text-xs text-red-200 mt-0.5">Vietnamien du Nord</p>
           </div>
           <div className="flex items-center gap-3">
